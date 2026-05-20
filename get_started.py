@@ -3,7 +3,8 @@
 # %%
 from pymilvus import MilvusClient
 
-client = MilvusClient("milvus_demo.db")
+# client = MilvusClient("milvus_demo.db")
+client = MilvusClient(uri="http://localhost:19530")
 
 # %%
 if client.has_collection(collection_name="demo_collection"):

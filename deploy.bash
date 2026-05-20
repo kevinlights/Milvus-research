@@ -64,6 +64,14 @@ deploy() {
     --set readinessProbe.initialDelaySeconds=20
 }
 
+fwdPort() {
+    # https://milvus.io/docs/zh/milvus-webui.md
+    echo "visit http://localhost:19530"
+    kubectl port-forward service/milvus 19530:19530 -n milvus &
+    echo "visit http://localhost:9091/webui"
+    kubectl port-forward service/milvus 9091:9091 -n milvus &
+}
+
 # init
 # deploy
 cmd="$1"
